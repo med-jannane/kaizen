@@ -1,0 +1,1021 @@
+﻿<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIZEN — Montres & Accessoires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ THEME ═══ */
+[data-theme="light"]{
+  --bg:#0A0A0A;
+  --bg2:#111111;
+  --bg3:#1A1A1A;
+  --bg4:#222222;
+  --bg5:#2E2E2E;
+  --surface:#141414;
+  --border:#2A2A2A;
+  --border2:#3A3A3A;
+  --text:#F0EEEA;
+  --text2:#B0AEA8;
+  --text3:#666460;
+  --text4:#3A3A38;
+  --dim:#888480;
+  --red:#E8150F;
+  --red2:#FF2A24;
+  --shadow:0 0 0 1px #1e1e1e;
+  --shadow2:0 20px 60px rgba(0,0,0,.8);
+}
+[data-theme="dark"]{
+  --bg:#F4F2EE;
+  --bg2:#ECEAE6;
+  --bg3:#E0DEDA;
+  --bg4:#D4D2CC;
+  --bg5:#C8C6C0;
+  --surface:#FFFFFF;
+  --border:#D0CECC;
+  --border2:#B8B6B0;
+  --text:#0A0A0A;
+  --text2:#3A3A38;
+  --text3:#888480;
+  --text4:#C0BEBC;
+  --dim:#666460;
+  --red:#CC1008;
+  --red2:#E81510;
+  --shadow:0 0 0 1px #d0cecc;
+  --shadow2:0 8px 32px rgba(0,0,0,.12);
+}
+
+/* ═══ BASE ═══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;overflow-x:hidden;transition:background .3s,color .3s;cursor:none}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2)}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:none;font-family:inherit}
+
+/* ═══ CURSOR ═══ */
+#cur{position:fixed;top:0;left:0;width:6px;height:6px;background:var(--text);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);z-index:99999;transition:width .2s,height .2s,background .2s}
+#cur-r{position:fixed;top:0;left:0;width:28px;height:28px;border:1px solid var(--border2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);z-index:99998;transition:all .1s ease-out}
+body:has(a:hover) #cur,body:has(button:hover) #cur{width:20px;height:20px;background:var(--red);border-radius:0}
+body:has(a:hover) #cur-r,body:has(button:hover) #cur-r{width:44px;height:44px;border-color:var(--red);border-radius:0}
+
+/* ═══ ANNOUNCEMENT BAR ═══ */
+#ann{background:var(--red);padding:8px 0;overflow:hidden}
+.ann-t{display:flex;gap:50px;animation:ann 18s linear infinite;white-space:nowrap;width:max-content}
+@keyframes ann{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ann-i{flex-shrink:0;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.ann-sep{color:rgba(255,255,255,.5);margin:0 10px}
+
+/* ═══ NAVBAR ═══ */
+#nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(10,10,10,.97);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:border-color .3s;
+}
+[data-theme="dark"] #nav{background:rgba(244,242,238,.97)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px;max-width:1400px;margin:0 auto}
+
+.nav-logo{line-height:1}
+.nav-logo-main{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.25em;color:var(--text);display:block;transition:color .2s}
+.nav-logo:hover .nav-logo-main{color:var(--red)}
+.nav-logo-sub{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);display:block;margin-top:-3px}
+
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links li a{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);padding:8px 14px;position:relative;transition:color .2s;display:block}
+.nav-links li a:hover,.nav-links li a.on{color:var(--text)}
+.nav-links li a.on::after{content:'';position:absolute;bottom:0;left:14px;right:14px;height:2px;background:var(--red)}
+
+.nav-right{display:flex;align-items:center;gap:10px}
+
+/* Toggle */
+.tgl{width:52px;height:26px;border-radius:13px;background:var(--border);border:1px solid var(--border2);position:relative;cursor:none;transition:background .3s;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 5px}
+.tgl::before{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--text);transition:transform .25s cubic-bezier(.25,.46,.45,.94);z-index:1}
+[data-theme="light"] .tgl::before{transform:translateX(26px)}
+.tgl-sun,.tgl-moon{font-size:12px;line-height:1;z-index:0;pointer-events:none;transition:opacity .3s}
+.tgl-sun{opacity:.4}
+.tgl-moon{opacity:1}
+[data-theme="light"] .tgl-sun{opacity:1}
+[data-theme="light"] .tgl-moon{opacity:.4}
+
+.nav-promo{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 9px;white-space:nowrap}
+
+.nav-wa{display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--text);padding:9px 16px;transition:background .2s,transform .2s;white-space:nowrap}
+.nav-wa::before{content:'';width:5px;height:5px;border-radius:50%;background:#25D366;flex-shrink:0}
+.nav-wa:hover{background:var(--red);transform:translateY(-1px)}
+
+.hbg{display:none;flex-direction:column;gap:5px;padding:5px;cursor:none}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--text);transition:all .3s}
+.hbg.op span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hbg.op span:nth-child(2){opacity:0}
+.hbg.op span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+.mm{display:none;position:fixed;inset:0;background:var(--bg);z-index:890;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 40px;gap:6px}
+.mm.op{display:flex}
+.mm a{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,10vw,72px);letter-spacing:.06em;color:var(--text3);transition:color .2s;line-height:1.15}
+.mm a:hover{color:var(--text)}
+.mm-div{width:40px;height:2px;background:var(--red);margin:12px 0}
+.mm-wa{font-family:'Space Mono',monospace!important;font-size:11px!important;color:var(--bg)!important;background:var(--text);padding:14px 28px;margin-top:8px;display:inline-block!important;letter-spacing:.12em}
+
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none}.page.active{display:block}
+
+/* ═══ LOADER ═══ */
+#ld{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .5s}
+#ld.gn{opacity:0;pointer-events:none}
+.ld-w{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,88px);letter-spacing:.25em;overflow:hidden}
+.ld-i{display:block;animation:sU .7s cubic-bezier(.16,1,.3,1) .1s both}
+.ld-s{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--text3);animation:sU .6s .3s both}
+@keyframes sU{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.ld-bar{width:80px;height:1px;background:var(--border);position:relative;overflow:hidden;margin-top:6px}
+.ld-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--red);animation:lp 1.4s .3s forwards}
+@keyframes lp{from{left:-100%}to{left:100%}}
+
+/* ═══ POPUP ═══ */
+#pop-ov{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fI .4s}
+@keyframes fI{from{opacity:0}to{opacity:1}}
+.pop{background:var(--bg2);max-width:400px;width:100%;border:1px solid var(--border2);position:relative;animation:pU .4s cubic-bezier(.25,.46,.45,.94)}
+@keyframes pU{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pop-head{background:var(--red);padding:24px 28px;position:relative;overflow:hidden}
+.pop-head::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 8px,rgba(0,0,0,.08) 8px,rgba(0,0,0,.08) 9px)}
+.pop-title{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.08em;color:#fff;position:relative;line-height:1.05}
+.pop-sub{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:4px;position:relative}
+.pop-body{padding:22px 28px 26px}
+.pop-msg{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:300;letter-spacing:.04em;color:var(--text2);line-height:1.7;margin-bottom:18px}
+.pop-box{border:1px solid var(--border2);padding:16px;text-align:center;margin-bottom:18px;background:var(--bg3)}
+.pop-box-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.pop-box-val{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:.04em;color:var(--red)}
+.pop-box-sub{font-family:'Space Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:.1em}
+.pop-cta{width:100%;padding:13px;background:var(--text);color:var(--bg);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;cursor:none;transition:background .2s}
+.pop-cta:hover{background:var(--red);color:#fff}
+.pop-x{position:absolute;top:10px;right:12px;background:rgba(0,0,0,.3);color:#fff;width:24px;height:24px;font-size:12px;cursor:none;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.pop-x:hover{background:rgba(0,0,0,.6)}
+
+/* ═══ HERO ═══ */
+#hero{min-height:94vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+
+/* Grid lines background */
+#hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.4}
+
+.hero-left{padding:80px 48px 80px 32px;max-width:680px;margin-left:auto;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center}
+
+.h-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.h-label::before{content:'';width:32px;height:1px;background:var(--text3)}
+
+.h-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,10vw,120px);line-height:.85;letter-spacing:.02em;color:var(--text);margin-bottom:20px}
+.h-title span{display:block;color:var(--text3);font-size:.65em}
+
+.h-sub{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);line-height:1.9;max-width:360px;margin-bottom:28px}
+
+.h-promo{display:flex;align-items:center;gap:0;margin-bottom:28px;border:1px solid var(--border2)}
+.h-promo-tag{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;padding:10px 14px;white-space:nowrap;flex-shrink:0}
+.h-promo-txt{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--text2);padding:10px 14px}
+.h-promo-txt strong{color:var(--text)}
+
+.h-btns{display:flex;gap:0}
+.btn-solid{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--bg);background:var(--text);padding:14px 28px;transition:background .2s,transform .15s;display:inline-block;border:1px solid var(--text)}
+.btn-solid:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.btn-line{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid var(--border2);padding:14px 28px;transition:border-color .2s,color .2s,transform .15s;display:inline-block}
+.btn-line:hover{border-color:var(--text);transform:translateY(-2px)}
+
+.h-stats{display:flex;gap:0;margin-top:36px;padding-top:28px;border-top:1px solid var(--border)}
+.hstat{padding-right:28px;border-right:1px solid var(--border);margin-right:28px}
+.hstat:last-child{border-right:none;margin-right:0}
+.hstat-n{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:.04em;color:var(--text);display:block;line-height:1}
+.hstat-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-top:4px}
+
+/* Hero right - showcase */
+.hero-right{background:var(--bg2);border-left:1px solid var(--border);min-height:500px;position:relative;overflow:hidden}
+.h-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:40px}
+.h-slide.active{opacity:1}
+.h-pv{width:240px;height:240px;border:1px solid var(--border2);background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.h-pv svg{width:172px;height:172px}
+.h-pv img{width:100%;height:100%;object-fit:cover;display:block}
+.h-pv::before{content:'';position:absolute;inset:-8px;border:1px solid var(--border);pointer-events:none}
+.h-pn{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;color:var(--text);text-align:center}
+.h-pp{font-family:'Space Mono',monospace;font-size:12px;color:var(--red);text-align:center;letter-spacing:.06em}
+.h-pp s{color:var(--text3);font-size:10px;margin-right:6px}
+.h-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.h-dot{width:4px;height:4px;background:var(--border2);cursor:none;transition:width .3s,background .3s}
+.h-dot.active{width:20px;background:var(--red)}
+.h-badge{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px}
+
+/* ═══ MARQUEE ═══ */
+.mq{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 0;background:var(--bg2)}
+.mq-t{display:flex;gap:40px;animation:mq 22s linear infinite;white-space:nowrap}
+.mq-t:hover{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-i{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--text4);flex-shrink:0}
+.mq-i .sep{color:var(--red);margin:0 8px}
+
+/* ═══ SECTION COMMONS ═══ */
+.sec{padding:88px 32px;max-width:1400px;margin:0 auto}
+.sec-ey{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.sec-ey::before{content:'';width:24px;height:1px;background:var(--red)}
+.sec-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);line-height:.9;letter-spacing:.02em;color:var(--text);margin-bottom:4px}
+.sec-sub{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:12px}
+.sec-lnk{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border2);padding-bottom:3px;transition:color .2s,border-color .2s;white-space:nowrap}
+.sec-lnk:hover{color:var(--text);border-color:var(--text)}
+
+/* ═══ PRODUCT CARDS ═══ */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.pc{background:var(--bg2);overflow:hidden;cursor:none;position:relative;transition:transform .3s}
+.pc:hover{transform:translateY(-4px);z-index:1;box-shadow:var(--shadow2)}
+
+/* Image slider */
+.pc-imgs{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--bg3)}
+.pc-sl{position:absolute;inset:0;opacity:0;transition:opacity .45s;display:flex;align-items:center;justify-content:center}
+.pc-sl.active{opacity:1}
+.pc-sl svg{width:65%;height:65%}
+.pc-sl img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:2}
+.pc-dot{width:4px;height:4px;background:var(--border2);cursor:none;transition:width .25s,background .25s}
+.pc-dot.active{width:14px;background:var(--red)}
+.pc-nav{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--bg);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text2);opacity:0;transition:opacity .25s,background .2s;cursor:none;z-index:2}
+.pc-nav.prev{left:6px}.pc-nav.next{right:6px}
+.pc:hover .pc-nav{opacity:1}
+.pc-nav:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.pc-promo{position:absolute;top:0;left:0;z-index:3;background:var(--red);color:#fff;font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px}
+.pc-ntag{position:absolute;top:0;right:0;z-index:3;background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;border-left:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* Card body */
+.pc-body{padding:14px 16px 16px;border-top:1px solid var(--border)}
+.pc-cat{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.pc-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:2px}
+.pc-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:300;letter-spacing:.08em;color:var(--text3);margin-bottom:10px;text-transform:uppercase}
+.pc-prow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pc-price{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--red)}
+.pc-old{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);text-decoration:line-through;letter-spacing:.05em}
+.pc-pct{font-family:'Space Mono',monospace;font-size:7px;background:var(--red);color:#fff;padding:2px 5px;letter-spacing:.1em}
+.pc-btn{width:100%;padding:10px;background:var(--bg3);color:var(--text);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:7px}
+.pc-btn::before{content:'';width:4px;height:4px;border-radius:50%;background:#25D366;flex-shrink:0}
+.pc-btn:hover{background:var(--red);color:#fff;border-top-color:var(--red)}
+.pc-btn:hover::before{background:#fff}
+
+/* ═══ PROMO SECTION ═══ */
+#promo{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.promo-inner{max-width:1400px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.promo-bg{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:220px;letter-spacing:.04em;color:rgba(240,238,234,.02);pointer-events:none;user-select:none;white-space:nowrap}
+.promo-ey{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.promo-ey::before{content:'';width:24px;height:1px;background:var(--red)}
+.promo-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,6vw,80px);line-height:.9;color:var(--text);margin-bottom:12px}
+.promo-ttl em{font-style:normal;color:var(--red)}
+.promo-desc{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:300;letter-spacing:.06em;color:var(--text3);line-height:1.7;margin-bottom:24px;max-width:420px}
+.promo-feats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:24px}
+.pf{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.pf::before{content:'';width:3px;height:3px;background:var(--red);flex-shrink:0}
+.promo-btns{display:flex;gap:0}
+.btn-red{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--red);padding:14px 26px;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--red)}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-red::before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;flex-shrink:0}
+.promo-card{background:var(--bg3);border:1px solid var(--border2);padding:32px}
+.cd-title{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.28em;text-transform:uppercase;color:var(--text3);margin-bottom:16px;text-align:center}
+.cd-row{display:flex;gap:8px;justify-content:center;align-items:flex-start}
+.cd-box{text-align:center;min-width:52px}
+.cd-n{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:.04em;color:var(--red);display:block;line-height:1}
+.cd-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:2px;display:block}
+.cd-sep{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--border2);padding-top:3px}
+.promo-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:12px}
+.pn-box{background:var(--bg2);padding:14px;text-align:center}
+.pn-v{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--red);display:block}
+.pn-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+
+/* ═══ GALLERY ═══ */
+#gal{border-top:1px solid var(--border)}
+.gal-inner{max-width:1400px;margin:0 auto;padding:80px 32px}
+.gal-slider{position:relative;overflow:hidden}
+.gal-track{display:flex;transition:transform .55s cubic-bezier(.25,.46,.45,.94)}
+.gal-item{min-width:calc(33.333% - 8px);margin-right:12px;flex-shrink:0;aspect-ratio:4/3;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:none}
+.gal-ov{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.gal-item:hover .gal-ov{opacity:1}
+.gal-item svg{width:52%;height:52%}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-ctrl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:18px}
+.gal-btn{width:36px;height:36px;border:1px solid var(--border2);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text2);cursor:none;transition:background .2s,color .2s,border-color .2s}
+.gal-btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.gal-prog{display:flex;gap:8px;align-items:center;margin:0 8px}
+.gal-bar{width:60px;height:1px;background:var(--border2);position:relative;overflow:hidden}
+.gal-fill{height:100%;background:var(--red);transition:width .5s}
+.gal-cnt{font-family:'Space Mono',monospace;font-size:7px;color:var(--text3);letter-spacing:.1em}
+
+/* ═══ STORY ═══ */
+#story{background:var(--bg2);border-top:1px solid var(--border)}
+.story-inner{max-width:1400px;margin:0 auto;padding:88px 32px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5vw,68px);line-height:.9;color:var(--text);margin-bottom:20px}
+.story-body{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:300;letter-spacing:.06em;color:var(--text2);line-height:1.75;margin-bottom:16px;text-transform:uppercase}
+.story-vis{aspect-ratio:1/1;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.story-vis::before{content:'改善';font-family:'Bebas Neue',sans-serif;font-size:140px;letter-spacing:.02em;color:var(--border);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);user-select:none}
+.story-nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1px}
+.sn{background:var(--bg2);padding:18px;text-align:center}
+.sn-v{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.04em;color:var(--red);display:block}
+.sn-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+
+/* ═══ HOW ═══ */
+#how{border-top:1px solid var(--border)}
+.how-inner{max-width:1400px;margin:0 auto;padding:80px 32px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:44px}
+.step{background:var(--bg2);padding:32px 22px;position:relative;overflow:hidden;transition:background .25s}
+.step:hover{background:var(--bg3)}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.step:hover::before{transform:scaleX(1)}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:1;color:var(--bg3);position:absolute;bottom:-8px;right:12px;user-select:none;transition:color .25s}
+.step:hover .step-n{color:var(--bg4)}
+.step-ttl{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--text);margin-bottom:6px}
+.step-d{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:300;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);line-height:1.6}
+.step-d a{color:#25D366;border-bottom:1px solid rgba(37,211,102,.3)}
+
+/* ═══ SOCIAL ═══ */
+#social{background:var(--bg2);border-top:1px solid var(--border)}
+.soc-inner{max-width:1400px;margin:0 auto;padding:80px 32px}
+.soc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:44px}
+.sc{background:var(--bg2);padding:28px 22px;cursor:none;position:relative;overflow:hidden;transition:background .25s}
+.sc::after{content:'';position:absolute;inset:0;background:var(--red);transform:translateY(101%);transition:transform .38s cubic-bezier(.25,.46,.45,.94);z-index:0}
+.sc:hover::after{transform:translateY(0)}
+.sc>*{position:relative;z-index:1}
+.sc-icon{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.2em;width:40px;height:40px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text3);margin-bottom:12px;transition:border-color .38s,color .38s}
+.sc:hover .sc-icon{border-color:rgba(255,255,255,.3);color:#fff}
+.sc-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.04em;color:var(--text);margin-bottom:3px;transition:color .38s}
+.sc-handle{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.16em;color:var(--text3);margin-bottom:8px;transition:color .38s}
+.sc-desc{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:300;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);line-height:1.55;transition:color .38s}
+.sc-arr{position:absolute;top:16px;right:16px;font-size:13px;color:var(--text3);z-index:1;transition:transform .25s,color .38s}
+.sc:hover .sc-name,.sc:hover .sc-handle,.sc:hover .sc-desc,.sc:hover .sc-arr{color:#fff}
+.sc:hover .sc-arr{transform:translate(3px,-3px)}
+
+/* ═══ ORDER STRIP ═══ */
+.ostrip{background:var(--red);padding:56px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;position:relative;overflow:hidden}
+.ostrip::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 14px,rgba(0,0,0,.06) 14px,rgba(0,0,0,.06) 15px)}
+.ostrip-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,56px);letter-spacing:.02em;color:#fff;position:relative;z-index:1}
+.ostrip-s{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px;position:relative;z-index:1}
+.ostrip-btn{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);background:#fff;padding:14px 26px;transition:background .2s,transform .15s;position:relative;z-index:1;border:1px solid #fff}
+.ostrip-btn:hover{background:var(--bg);color:var(--text);transform:translateY(-2px)}
+.ostrip-btn::before{content:'';width:5px;height:5px;border-radius:50%;background:#25D366;flex-shrink:0}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:56px 32px 32px}
+.foot-inner{max-width:1400px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.22em;color:var(--text);margin-bottom:4px}
+.foot-sub{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.foot-desc{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:300;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);line-height:1.7;max-width:230px}
+.foot-socs{display:flex;gap:6px;margin-top:16px}
+.foot-soc{width:32px;height:32px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:8px;font-weight:700;color:var(--text3);cursor:none;transition:background .2s,color .2s,border-color .2s}
+.foot-soc:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.foot-col-ttl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--text);margin-bottom:16px}
+.foot-lnks{display:flex;flex-direction:column;gap:8px}
+.foot-lnks a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:300;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);transition:color .2s}
+.foot-lnks a:hover{color:var(--text)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--border)}
+.foot-copy{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;color:var(--text3)}
+.foot-kz{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.22em;color:var(--border2)}
+
+/* ═══ PRODUCTS PAGE ═══ */
+#pp-hero{padding:60px 32px 40px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.pp-in{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}
+.pp-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(232,21,15,.12);border:1px solid rgba(232,21,15,.25);padding:6px 12px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.pp-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0}
+.pp-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,88px);line-height:.86;color:var(--text);margin-bottom:6px}
+.pp-cnt{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3)}
+.flt-wrap{padding:14px 32px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:60px;z-index:100}
+.flt-in{max-width:1400px;margin:0 auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.flt-lbl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);margin-right:6px}
+.fbt{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);background:transparent;border:1px solid var(--border);padding:7px 14px;cursor:none;transition:all .2s}
+.fbt:hover,.fbt.on{color:var(--text);border-color:var(--text);background:var(--bg3)}
+.fbt.on{border-bottom-color:var(--red)}
+.pp-grid-wrap{max-width:1400px;margin:0 auto;padding:24px 32px}
+.pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+
+/* ═══ ANIMATIONS ═══ */
+.fi{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.fi.v{opacity:1;transform:none}
+.fl{opacity:0;transform:translateX(-24px);transition:opacity .65s,transform .65s}
+.fl.v{opacity:1;transform:none}
+.fr{opacity:0;transform:translateX(24px);transition:opacity .65s,transform .65s}
+.fr.v{opacity:1;transform:none}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1200px){
+  .pgrid,.pp-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .promo-inner,.story-inner{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:60px 32px;max-width:100%;margin:0}
+  .pgrid,.pp-grid{grid-template-columns:repeat(2,1fr)}
+  .soc-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:70px 24px}
+  .gal-inner,.how-inner,.soc-inner,.story-inner{padding:70px 24px}
+  .nav-inner{padding:0 24px}
+  #pp-hero{padding:50px 24px 32px}
+  .flt-wrap,.pp-grid-wrap{padding-left:24px;padding-right:24px}
+}
+@media(max-width:768px){
+  body{cursor:auto}#cur,#cur-r{display:none}
+  .nav-inner{padding:0 16px;height:54px}
+  .nav-links,.nav-wa,.nav-promo{display:none}
+  .hbg{display:flex}
+  .hero-left{padding:48px 16px}
+  .h-title{font-size:clamp(52px,13vw,80px)}
+  .sec{padding:56px 16px}
+  .gal-inner,.how-inner,.soc-inner,.story-inner{padding:56px 16px}
+  .steps{grid-template-columns:1fr}
+  .soc-grid{grid-template-columns:1fr 1fr}
+  .ostrip{padding:44px 16px}
+  footer{padding:44px 16px 24px}
+  .foot-grid{grid-template-columns:1fr;gap:24px}
+  #pp-hero{padding:44px 16px 28px}
+  .flt-wrap{padding:12px 16px;top:54px}
+  .pp-grid-wrap{padding:16px}
+  .pgrid,.pp-grid{grid-template-columns:repeat(2,1fr)}
+  .h-stats{gap:16px}.hstat{padding-right:16px;margin-right:16px}
+  .promo-inner{padding:56px 16px}
+  .gal-item{min-width:calc(50% - 6px)}
+  .promo-feats{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .pgrid,.pp-grid{grid-template-columns:1fr}
+  .soc-grid{grid-template-columns:1fr}
+  .h-title{font-size:clamp(44px,15vw,68px)}
+  .gal-item{min-width:100%}
+  .h-btns{flex-direction:column;gap:0}
+  .btn-solid,.btn-line{width:100%;text-align:center;justify-content:center}
+  .cd-row{gap:5px}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-r"></div>
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-w"><span class="ld-i">KAIZEN</span></div>
+  <div class="ld-s">Montres &amp; Accessoires</div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- POPUP -->
+<div id="pop-ov">
+  <div class="pop">
+    <div class="pop-head">
+      <button class="pop-x" onclick="closePop()">&#10005;</button>
+      <div class="pop-title">PROMOTION<br>D'OUVERTURE</div>
+      <div class="pop-sub">Offres exclusives — Premiers clients</div>
+    </div>
+    <div class="pop-body">
+      <p class="pop-msg">A l'occasion de notre ouverture, profitez de prix speciaux <strong>deja appliques</strong> sur toute la collection.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+        <div class="pop-box" style="margin-bottom:0">
+          <div class="pop-box-lbl">Promo Ouverture</div>
+          <div class="pop-box-val">&#8722; 50 DH</div>
+          <div class="pop-box-sub">Prix deja appliques</div>
+        </div>
+        <div class="pop-box" style="margin-bottom:0">
+          <div class="pop-box-lbl">Livraison Casa</div>
+          <div class="pop-box-val">10 DH</div>
+          <div class="pop-box-sub">Partout a Casablanca</div>
+        </div>
+      </div>
+      <button class="pop-cta" onclick="closePop();sP('products')">Decouvrir les offres</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANN BAR -->
+<div id="ann">
+  <div class="ann-t">
+    <span class="ann-i">Promo Ouverture<span class="ann-sep">—</span>Prix speciaux deja appliques<span class="ann-sep">—</span></span>
+    <span class="ann-i">Livraison Casablanca 10 DH<span class="ann-sep">—</span></span>
+    <span class="ann-i">Montres a partir de 140 DH<span class="ann-sep">—</span></span>
+    <span class="ann-i">Portefeuilles a 120 DH<span class="ann-sep">—</span></span>
+    <span class="ann-i">Livraison partout au Maroc<span class="ann-sep">—</span></span>
+    <span class="ann-i">Promo Ouverture<span class="ann-sep">—</span>Prix speciaux deja appliques<span class="ann-sep">—</span></span>
+    <span class="ann-i">Livraison Casablanca 10 DH<span class="ann-sep">—</span></span>
+    <span class="ann-i">Montres a partir de 140 DH<span class="ann-sep">—</span></span>
+    <span class="ann-i">Portefeuilles a 120 DH<span class="ann-sep">—</span></span>
+    <span class="ann-i">Livraison partout au Maroc<span class="ann-sep">—</span></span>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mm" id="mm">
+  <a href="#" onclick="sP('home');cMM();return false">Accueil</a>
+  <a href="#" onclick="sP('products');cMM();return false">Articles</a>
+  <a href="#" onclick="navTo('how');cMM();return false">Commander</a>
+  <a href="#" onclick="navTo('social');cMM();return false">Contact</a>
+  <div class="mm-div"></div>
+  <button onclick="toggleTheme();cMM()" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);padding:8px 0;cursor:none;background:none;border:none">Mode clair / sombre</button>
+  <a href="https://wa.me/212691769962" class="mm-wa" target="_blank">Commander sur WhatsApp</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="sP('home');return false">
+      <span class="nav-logo-main">KAIZEN</span>
+      <span class="nav-logo-sub">Montres &amp; Accessoires</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" id="nh" class="on" onclick="sP('home');return false">Accueil</a></li>
+      <li><a href="#" id="np" onclick="sP('products');return false">Articles</a></li>
+      <li><a href="#" onclick="navTo('how');return false">Commander</a></li>
+      <li><a href="#" onclick="navTo('social');return false">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-promo">Promo — 50 DH</span>
+      <button class="tgl" onclick="toggleTheme()" aria-label="Theme" title="Mode clair / sombre">
+        <span class="tgl-sun">&#9728;</span>
+        <span class="tgl-moon">&#9790;</span>
+      </button>
+      <a href="https://wa.me/212691769962" class="nav-wa" target="_blank">Commander</a>
+      <button class="hbg" id="hbg" onclick="tMM()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="home-page" class="page active">
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="h-label">Collection 2025</div>
+    <h1 class="h-title">ELEGANCE<span>INTEMPORELLE</span></h1>
+    <p class="h-sub">Montres de prestige et accessoires luxe selectionnes avec soin pour votre style.</p>
+    <div class="h-promo">
+      <span class="h-promo-tag">Promo Ouverture</span>
+      <span class="h-promo-txt"><strong>Prix promo deja appliques</strong> — Livraison Casa 10 DH</span>
+    </div>
+    <div class="h-btns">
+      <a href="#" class="btn-solid" onclick="sP('products');return false">Voir la collection</a>
+      <a href="#" class="btn-line" onclick="navTo('promo');return false">Nos promotions</a>
+    </div>
+    <div class="h-stats">
+      <div class="hstat"><span class="hstat-n">11</span><span class="hstat-l">Produits</span></div>
+      <div class="hstat"><span class="hstat-n">2</span><span class="hstat-l">Categories</span></div>
+      <div class="hstat"><span class="hstat-n">48H</span><span class="hstat-l">Livraison</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div id="hsc" style="width:100%;height:100%;position:relative">
+      <div class="h-badge">Promo Ouverture</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq"><div class="mq-t">
+  <span class="mq-i">KAIZEN<span class="sep">&#8212;</span></span>
+  <span class="mq-i">MONTRES PREMIUM<span class="sep">&#8212;</span></span>
+  <span class="mq-i">PORTEFEUILLES LUXE<span class="sep">&#8212;</span></span>
+  <span class="mq-i">PROMO OUVERTURE<span class="sep">&#8212;</span></span>
+  <span class="mq-i">LIVRAISON CASA 10 DH<span class="sep">&#8212;</span></span>
+  <span class="mq-i">PRIX DEJA APPLIQUES<span class="sep">&#8212;</span></span>
+  <span class="mq-i">KAIZEN<span class="sep">&#8212;</span></span>
+  <span class="mq-i">MONTRES PREMIUM<span class="sep">&#8212;</span></span>
+  <span class="mq-i">PORTEFEUILLES LUXE<span class="sep">&#8212;</span></span>
+  <span class="mq-i">PROMO OUVERTURE<span class="sep">&#8212;</span></span>
+  <span class="mq-i">LIVRAISON CASA 10 DH<span class="sep">&#8212;</span></span>
+  <span class="mq-i">PRIX DEJA APPLIQUES<span class="sep">&#8212;</span></span>
+</div></div>
+
+<!-- FEATURED -->
+<section class="sec">
+  <div class="sec-head fi">
+    <div>
+      <div class="sec-ey">Selection du moment</div>
+      <h2 class="sec-ttl">BEST-SELLERS</h2>
+      <div class="sec-sub">Les pieces les plus prisees</div>
+    </div>
+    <a href="#" class="sec-lnk" onclick="sP('products');return false">Tout voir &#8594;</a>
+  </div>
+  <div class="pgrid" id="feat-grid"></div>
+</section>
+
+<!-- PROMO -->
+<section id="promo">
+  <div class="promo-inner" style="position:relative">
+    <div class="promo-bg" style="top:50%;left:0;transform:translateY(-50%)">OPEN</div>
+    <div class="fi">
+      <div class="promo-ey">Offre speciale</div>
+      <h2 class="promo-ttl">PROMO<br><em>OUVERTURE</em></h2>
+      <p class="promo-desc">Les prix affiches sont deja les prix promotionnels d'ouverture — aucun code necessaire. Livraison partout a Casablanca pour seulement 10 DH.</p>
+      <div class="promo-feats">
+        <div class="pf">Prix promotionnel garanti</div>
+        <div class="pf">Livraison rapide</div>
+        <div class="pf">Produits authentiques</div>
+        <div class="pf">Support WhatsApp 7j/7</div>
+      </div>
+      <div class="promo-btns">
+        <a href="#" class="btn-red" onclick="sP('products');return false">Commander maintenant</a>
+      </div>
+    </div>
+    <div class="promo-card fi">
+      <div class="cd-title">Offre valable encore</div>
+      <div class="cd-row">
+        <div class="cd-box"><span class="cd-n" id="cd-d">14</span><span class="cd-l">Jours</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span class="cd-n" id="cd-h">23</span><span class="cd-l">Heures</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span class="cd-n" id="cd-m">59</span><span class="cd-l">Min</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span class="cd-n" id="cd-s">59</span><span class="cd-l">Sec</span></div>
+      </div>
+      <div class="promo-nums">
+        <div class="pn-box"><span class="pn-v">10 DH</span><span class="pn-l">Livraison Casa</span></div>
+        <div class="pn-box"><span class="pn-v">11</span><span class="pn-l">produits promo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-inner">
+    <div class="fl">
+      <div class="sec-ey">Notre histoire</div>
+      <h2 class="story-ttl">L'ART DU<br>DETAIL</h2>
+      <p class="story-body">Chez KAIZEN, chaque accessoire raconte une histoire. Nos montres et portefeuilles sont selectionnes avec soin pour offrir style, qualite et accessibilite au Maroc.</p>
+      <p class="story-body">KAIZEN — 改善 — signifie l'amelioration continue. C'est notre philosophie.</p>
+      <a href="#" class="btn-solid" onclick="sP('products');return false" style="display:inline-block;margin-top:10px">Decouvrir la collection</a>
+    </div>
+    <div class="fr">
+      <div class="story-vis">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="width:60%;height:60%;position:relative;z-index:1">
+          <circle cx="120" cy="120" r="100" fill="none" stroke="var(--border2)" stroke-width="1"/>
+          <circle cx="120" cy="120" r="70" fill="none" stroke="var(--border)" stroke-width="1"/>
+          <circle cx="120" cy="120" r="6" fill="var(--red)"/>
+          <line x1="120" y1="120" x2="120" y2="52" stroke="var(--text)" stroke-width="2" stroke-linecap="square"/>
+          <line x1="120" y1="120" x2="163" y2="120" stroke="var(--text)" stroke-width="1.5" stroke-linecap="square"/>
+          <text x="120" y="26" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="var(--text3)" letter-spacing="1">12</text>
+          <text x="120" y="226" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="var(--text3)" letter-spacing="1">6</text>
+          <text x="14" y="124" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="var(--text3)" letter-spacing="1">9</text>
+          <text x="226" y="124" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" fill="var(--text3)" letter-spacing="1">3</text>
+        </svg>
+      </div>
+      <div class="story-nums">
+        <div class="sn"><span class="sn-v">11+</span><span class="sn-l">Produits</span></div>
+        <div class="sn"><span class="sn-v">100%</span><span class="sn-l">Qualite</span></div>
+        <div class="sn"><span class="sn-v">48H</span><span class="sn-l">Livraison</span></div>
+        <div class="sn"><span class="sn-v">7/7</span><span class="sn-l">Support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="how-inner">
+    <div class="sec-head fi">
+      <div>
+        <div class="sec-ey">Simple et rapide</div>
+        <h2 class="sec-ttl">COMMANDER</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step fi"><div class="step-n">01</div><div class="step-ttl">CHOISIR</div><p class="step-d">Parcourez le catalogue et choisissez votre piece.</p></div>
+      <div class="step fi" style="transition-delay:.1s"><div class="step-n">02</div><div class="step-ttl">CONTACTER</div><p class="step-d">Envoyez votre choix sur <a href="https://wa.me/212691769962" target="_blank">WhatsApp</a>.</p></div>
+      <div class="step fi" style="transition-delay:.2s"><div class="step-n">03</div><div class="step-ttl">CONFIRMER</div><p class="step-d">On confirme dispo et prix promo ouverture.</p></div>
+      <div class="step fi" style="transition-delay:.3s"><div class="step-n">04</div><div class="step-ttl">RECEVOIR</div><p class="step-d">Livraison Casablanca 10 DH. Partout au Maroc en 24-48h.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="soc-inner">
+    <div class="sec-head fi">
+      <div>
+        <div class="sec-ey">Restez connectes</div>
+        <h2 class="sec-ttl">SUIVEZ-NOUS</h2>
+      </div>
+    </div>
+    <div class="soc-grid">
+      <a href="https://www.instagram.com/_kaizen.store_?igsh=dmI2MWk2YnoxNXh2&utm_source=qr" class="sc" target="_blank">
+        <div class="sc-icon">IG</div>
+        <div class="sc-name">INSTAGRAM</div><div class="sc-handle">@kaizen_ma</div>
+        <div class="sc-desc">Collections et lookbooks</div>
+        <span class="sc-arr">&#8599;</span>
+      </a>
+      <a href="https://www.facebook.com/share/1E88rvpnLP/?mibextid=wwXIfr" class="sc" target="_blank">
+        <div class="sc-icon">FB</div>
+        <div class="sc-name">FACEBOOK</div><div class="sc-handle">KAIZEN Maroc</div>
+        <div class="sc-desc">Promotions et annonces</div>
+        <span class="sc-arr">&#8599;</span>
+      </a>
+      <a href="https://www.tiktok.com/@kaizen.store318" class="sc" target="_blank">
+        <div class="sc-icon">TT</div>
+        <div class="sc-name">TIKTOK</div><div class="sc-handle">@kaizen_ma</div>
+        <div class="sc-desc">Videos produits et unboxings</div>
+        <span class="sc-arr">&#8599;</span>
+      </a>
+      <a href="https://wa.me/212691769962" class="sc" target="_blank">
+        <div class="sc-icon">WA</div>
+        <div class="sc-name">WHATSAPP</div><div class="sc-handle">Commander direct</div>
+        <div class="sc-desc">Reponse rapide 7j/7</div>
+        <span class="sc-arr">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <div class="ostrip">
+  <div><div class="ostrip-t">PRIX PROMO DEJA APPLIQUES</div><div class="ostrip-s">Livraison Casablanca 10 DH — Commandez maintenant</div></div>
+  <a href="https://wa.me/212691769962" class="ostrip-btn" target="_blank">Commander sur WhatsApp</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">KAIZEN</div>
+        <div class="foot-sub">改善 — Amelioration Continue</div>
+        <div class="foot-desc">Montres de prestige et accessoires luxe. Livraison rapide partout au Maroc.</div>
+        <div class="foot-socs">
+          <a href="https://www.instagram.com/_kaizen.store_?igsh=dmI2MWk2YnoxNXh2&utm_source=qr" class="foot-soc" target="_blank">IG</a>
+          <a href="https://www.facebook.com/share/1E88rvpnLP/?mibextid=wwXIfr" class="foot-soc" target="_blank">FB</a>
+          <a href="https://www.tiktok.com/@kaizen.store318" class="foot-soc" target="_blank">TT</a>
+          <a href="https://wa.me/212691769962" class="foot-soc" target="_blank">WA</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-ttl">Navigation</div>
+        <nav class="foot-lnks">
+          <a href="#" onclick="sP('home');return false">Accueil</a>
+          <a href="#" onclick="sP('products');return false">Articles</a>
+          <a href="#" onclick="navTo('story');return false">Notre histoire</a>
+          <a href="#" onclick="navTo('promo');return false">Promotions</a>
+          <a href="#" onclick="navTo('how');return false">Commander</a>
+        </nav>
+      </div>
+      <div>
+        <div class="foot-col-ttl">Categories</div>
+        <nav class="foot-lnks">
+          <a href="#" onclick="sP('products');return false">Montres</a>
+          <a href="#" onclick="sP('products');return false">Portefeuilles</a>
+          <a href="#" onclick="sP('products');return false">Nouveautes</a>
+          <a href="#" onclick="navTo('promo');return false">Promo Ouverture</a>
+        </nav>
+      </div>
+      <div>
+        <div class="foot-col-ttl">Contact</div>
+        <div class="foot-lnks">
+          <a href="https://wa.me/212691769962" target="_blank" style="color:var(--red);font-weight:700">WhatsApp</a>
+          <a href="https://www.instagram.com/_kaizen.store_?igsh=dmI2MWk2YnoxNXh2&utm_source=qr" target="_blank">Instagram</a>
+          <a href="https://www.tiktok.com/@kaizen.store318" target="_blank">TikTok</a>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:.1em">Maroc — Livraison nationale</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span class="foot-copy">2025 KAIZEN — Tous droits reserves</span>
+      <span class="foot-kz">KAIZEN — 改善</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- ═══ PRODUCTS PAGE ═══ -->
+<div id="products-page" class="page">
+  <div id="pp-hero">
+    <div class="pp-in">
+      <div>
+        <div class="pp-pill">Promo Ouverture — 50 DH de reduction</div>
+        <h1 class="pp-ttl">TOUS LES<br>ARTICLES</h1>
+        <div class="pp-cnt" id="pp-cnt">11 produits disponibles</div>
+      </div>
+      <a href="https://wa.me/212691769962" class="btn-solid" target="_blank">Commander via WhatsApp</a>
+    </div>
+  </div>
+  <div class="flt-wrap">
+    <div class="flt-in">
+      <span class="flt-lbl">Filtrer</span>
+      <button class="fbt on" onclick="fP('all',this)">Tout</button>
+      <button class="fbt" onclick="fP('montre',this)">Montres</button>
+      <button class="fbt" onclick="fP('portefeuille',this)">Portefeuilles</button>
+    </div>
+  </div>
+  <div class="pp-grid-wrap"><div class="pp-grid" id="pp-grid"></div></div>
+  <div class="ostrip" style="padding:44px 32px">
+    <div><div class="ostrip-t">PROMO OUVERTURE</div><div class="ostrip-s">50 DH de reduction sur toute la collection</div></div>
+    <a href="https://wa.me/212691769962" class="ostrip-btn" target="_blank">Commander sur WhatsApp</a>
+  </div>
+  <footer>
+    <div class="foot-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:18px">
+        <div class="foot-brand" style="font-size:22px">KAIZEN</div>
+        <nav style="display:flex;gap:18px">
+          <a href="#" onclick="sP('home');return false" style="font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)">Accueil</a>
+          <a href="#" onclick="sP('products');return false" style="font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text)">Articles</a>
+        </nav>
+        <div class="foot-socs">
+          <a href="https://www.instagram.com/_kaizen.store_?igsh=dmI2MWk2YnoxNXh2&utm_source=qr" class="foot-soc" target="_blank">IG</a>
+          <a href="https://www.tiktok.com/@kaizen.store318" class="foot-soc" target="_blank">TT</a>
+          <a href="https://wa.me/212691769962" class="foot-soc" target="_blank">WA</a>
+        </div>
+      </div>
+      <div class="foot-bot"><span class="foot-copy">2025 KAIZEN</span><span class="foot-kz">改善</span></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ═══ PRODUCTS ═══ */
+const IMG_MAP={
+  1:['img/rolex%20tableu%20blanc%20160dh%20.jpeg'],
+  2:['img/patek%20phellipe%20tabelu%20bleu%20ciel%20160dh.jpeg'],
+  3:['img/tissot%20bleu%20marine%20170dh%20.jpeg'],
+  4:['img/casio%20tableu%20blanc%20casser%20140dh.jpeg'],
+  5:['img/tissot%20noir%20170dh.jpeg'],
+  6:['img/rolexvert.jpeg'],
+  7:['img/WhatsApp%20Image%202026-03-14%20at%2016.36.35%20(1).jpeg','img/baztemk7el.jpeg'],
+  8:['img/WhatsApp%20Image%202026-03-14%20at%2016.36.35%20(2).jpeg','img/baztemk7el.jpeg'],
+  9:['img/baztem9ah.jpeg','img/baztem9ah1.jpeg'],
+  10:['img/portefeullieu%20goyard%20%20vert%20.jpeg','img/portefeullieu%20goyard%20%20vert%201.jpeg'],
+  11:['img/portefeullieu%20goyard%20ble%20marin.jpeg','img/portefeullieu%20goyard%20ble%20marin1.jpeg']
+};
+const GALLERY_MEDIA=[
+  {name:'Collection KAIZEN',src:'img/ahmad-mohammed-twDfafX5'},
+  {name:'Detail Horloger',src:'img/djebi-abraham-philippe-w-fQ7eSSAQA-unsplash.jpg'},
+  {name:'Signature KAIZEN',src:'img/logokaizen.jpeg'}
+];
+const P=[
+  {id:1,cat:'montre',name:'Rolex Datejust',sub:'Cadran Blanc',price:160,old:210,tag:'New',imgs:['/img/rolex tableu blanc 160dh .jpeg '
+    
+  ]},
+  {id:2,cat:'montre',name:'Patek Philippe Nautilus',sub:'Bleu Ciel',price:160,old:210,tag:'Premium',imgs:[
+    `<svg viewBox="0 0 200 200"><rect x="32" y="32" width="136" height="136" rx="18" fill="#A8C8E8" stroke="#7EB0D0" stroke-width="1.5"/><rect x="44" y="44" width="112" height="112" rx="13" fill="#B8D4EC" stroke="#90BFD8" stroke-width="1"/><text x="100" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="6" fill="#4A7A9B" letter-spacing="1.5">PATEK PHILIPPE</text><text x="100" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="5" fill="#6A9ABB" letter-spacing="1">NAUTILUS</text><line x1="100" y1="100" x2="100" y2="66" stroke="#1a3a5c" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="100" x2="124" y2="100" stroke="#1a3a5c" stroke-width="1.5" stroke-linecap="round"/><circle cx="100" cy="100" r="3" fill="#E8150F"/></svg>`,
+    `<svg viewBox="0 0 200 200"><rect x="28" y="28" width="144" height="144" rx="20" fill="#90B8D8" stroke="#70A0C0" stroke-width="1.5"/><text x="100" y="100" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="14" fill="rgba(255,255,255,.65)" letter-spacing="2">NAUTILUS</text></svg>`
+  ]},
+  {id:3,cat:'montre',name:'Tissot PRX',sub:'Bleu Marine',price:170,old:220,tag:'Bestseller',imgs:[
+    `<svg viewBox="0 0 200 200"><rect x="36" y="36" width="128" height="128" rx="7" fill="#1a2a4a" stroke="#2a4a7a" stroke-width="1.5"/><rect x="46" y="46" width="108" height="108" rx="5" fill="#1e3050" stroke="#2a4070" stroke-width="1"/><text x="100" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#8090B0" letter-spacing="2">TISSOT</text><line x1="100" y1="100" x2="100" y2="64" stroke="#E8150F" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="100" x2="126" y2="100" stroke="#ddd" stroke-width="1.5" stroke-linecap="round"/><circle cx="100" cy="100" r="3" fill="#E8150F"/></svg>`,
+    `<svg viewBox="0 0 200 200"><rect x="32" y="32" width="136" height="136" rx="9" fill="#0f1e38" stroke="#1a3060" stroke-width="1.5"/><text x="100" y="98" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="16" fill="rgba(200,210,230,.6)" letter-spacing="3">PRX</text></svg>`
+  ]},
+  {id:4,cat:'montre',name:'Casio Quartz',sub:'Design Retro Argente',price:140,old:190,tag:'Retro',imgs:[
+    `<svg viewBox="0 0 200 200"><rect x="36" y="46" width="128" height="108" rx="5" fill="#d4d4d4" stroke="#aaa" stroke-width="1.5"/><rect x="46" y="56" width="108" height="88" rx="4" fill="#e8e8e8" stroke="#c0c0c0" stroke-width="1"/><text x="100" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#555" letter-spacing="2">CASIO</text><text x="100" y="96" text-anchor="middle" font-family="'Space Mono',monospace" font-size="12" fill="#222" letter-spacing="1">10:10</text><text x="100" y="109" text-anchor="middle" font-family="'Space Mono',monospace" font-size="7" fill="#888">SUN 01/01</text></svg>`,
+    `<svg viewBox="0 0 200 200"><rect x="32" y="42" width="136" height="116" rx="7" fill="#c8c8c8" stroke="#999" stroke-width="1.5"/><text x="100" y="105" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="18" fill="#666" letter-spacing="3">CASIO</text></svg>`
+  ]},
+  {id:5,cat:'montre',name:'Tissot PRX',sub:'Cadran Noir',price:170,old:220,tag:'Elegant',imgs:[
+    `<svg viewBox="0 0 200 200"><rect x="36" y="36" width="128" height="128" rx="7" fill="#111" stroke="#333" stroke-width="1.5"/><rect x="46" y="46" width="108" height="108" rx="5" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/><text x="100" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#555" letter-spacing="2">TISSOT</text><line x1="100" y1="100" x2="100" y2="64" stroke="#E8150F" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="100" x2="126" y2="100" stroke="#E8150F" stroke-width="1.5" stroke-linecap="round"/><circle cx="100" cy="100" r="3" fill="#E8150F"/></svg>`,
+    `<svg viewBox="0 0 200 200"><rect x="32" y="32" width="136" height="136" rx="9" fill="#0a0a0a" stroke="#222" stroke-width="1.5"/><text x="100" y="98" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="16" fill="rgba(232,21,15,.6)" letter-spacing="3">PRX</text></svg>`
+  ]},
+  {id:6,cat:'montre',name:'Rolex Datejust',sub:'Cadran Vert',price:160,old:210,tag:'New',imgs:[
+    `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#1a3a2a" stroke="#2a5a3a" stroke-width="1.5"/><circle cx="100" cy="100" r="68" fill="#1e4030" stroke="#2a5a3a" stroke-width="1"/><circle cx="100" cy="100" r="52" fill="#1a3828"/><text x="100" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#5a9a6a" letter-spacing="1">ROLEX</text><line x1="100" y1="100" x2="100" y2="60" stroke="#E8150F" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="100" x2="128" y2="100" stroke="#ddd" stroke-width="1.5" stroke-linecap="round"/><circle cx="100" cy="100" r="3" fill="#E8150F"/></svg>`,
+    `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#0f2a1a" stroke="#1a4a2a" stroke-width="1.5"/><text x="100" y="98" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="rgba(90,180,100,.6)" letter-spacing="2">DATEJUST VERT</text></svg>`
+  ]},
+  {id:7,cat:'portefeuille',name:'Louis Vuitton',sub:'Noir Texture Epi',price:120,old:170,tag:'LV',imgs:[
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/><pattern id="ep" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="8" y2="8" stroke="#2a2a2a" stroke-width=".5"/></pattern><rect x="28" y="28" width="164" height="94" rx="3" fill="url(#ep)"/><text x="110" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888" letter-spacing="2">LOUIS VUITTON</text></svg>`,
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#111" stroke="#444" stroke-width="1.5"/><text x="110" y="77" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="14" fill="rgba(200,200,200,.3)" letter-spacing="3">LV</text></svg>`
+  ]},
+  {id:8,cat:'portefeuille',name:'Louis Vuitton',sub:'Noir Graine Classique',price:120,old:170,tag:'LV',imgs:[
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#1c1c1c" stroke="#2a2a2a" stroke-width="1.5"/><pattern id="gr" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#2a2a2a"/><circle cx="3" cy="3" r=".4" fill="#262626"/></pattern><rect x="28" y="28" width="164" height="94" rx="3" fill="url(#gr)"/><text x="110" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#777" letter-spacing="2">LOUIS VUITTON</text></svg>`,
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#0e0e0e" stroke="#333" stroke-width="1.5"/><text x="110" y="77" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="rgba(200,200,200,.2)" letter-spacing="4">LV</text></svg>`
+  ]},
+  {id:9,cat:'portefeuille',name:'Louis Vuitton',sub:'Monogram Intemporel',price:120,old:170,tag:'LV',imgs:[
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#6B4F2A" stroke="#8B6F4A" stroke-width="1.5"/><pattern id="mn" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><text x="2" y="12" font-family="Georgia,serif" font-size="8" fill="rgba(150,110,50,.3)">LV</text></pattern><rect x="28" y="28" width="164" height="94" rx="3" fill="url(#mn)"/><text x="110" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#F5E5C5" letter-spacing="1.5">LOUIS VUITTON</text></svg>`,
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#5A4020" stroke="#7A6040" stroke-width="1.5"/><text x="110" y="74" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="11" fill="rgba(245,229,197,.4)" letter-spacing="3">MONOGRAM</text></svg>`
+  ]},
+  {id:10,cat:'portefeuille',name:'Goyard',sub:'Motif Chevron Vert',price:120,old:170,tag:'Goyard',imgs:[
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#1a3a2a" stroke="#2a5a3a" stroke-width="1.5"/><pattern id="cv1" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><polyline points="0,5 5,0 10,5" fill="none" stroke="rgba(50,120,60,.5)" stroke-width=".8"/></pattern><rect x="28" y="28" width="164" height="94" rx="3" fill="url(#cv1)"/><text x="110" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#7AB08A" letter-spacing="2">GOYARD</text></svg>`,
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#0f2a1a" stroke="#1a4a2a" stroke-width="1.5"/><text x="110" y="77" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="14" fill="rgba(100,180,100,.4)" letter-spacing="3">GOYARD</text></svg>`
+  ]},
+  {id:11,cat:'portefeuille',name:'Goyard',sub:'Bleu Marine',price:120,old:170,tag:'Goyard',imgs:[
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#1a2a4a" stroke="#2a3a6a" stroke-width="1.5"/><pattern id="cv2" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><polyline points="0,5 5,0 10,5" fill="none" stroke="rgba(50,70,140,.5)" stroke-width=".8"/></pattern><rect x="28" y="28" width="164" height="94" rx="3" fill="url(#cv2)"/><text x="110" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8090C0" letter-spacing="2">GOYARD</text></svg>`,
+    `<svg viewBox="0 0 220 150"><rect x="20" y="20" width="180" height="110" rx="4" fill="#0f1a30" stroke="#1a2a50" stroke-width="1.5"/><text x="110" y="77" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="14" fill="rgba(100,120,200,.4)" letter-spacing="3">GOYARD</text></svg>`
+  ]}
+];
+
+/* ═══ RENDER ═══ */
+function pct(p){return Math.round((1-p.price/p.old)*100)}
+function getMediaList(p){return IMG_MAP[p.id]&&IMG_MAP[p.id].length?IMG_MAP[p.id]:p.imgs}
+function renderMediaItem(media,alt){return media.startsWith('<')?media:`<img src="${media}" alt="${alt}" loading="lazy">`}
+function rCard(p){
+  const srcs=getMediaList(p);
+  const sl=srcs.map((s,i)=>`<div class="pc-sl${i===0?' active':''}">${renderMediaItem(s,p.name)}</div>`).join('');
+  const dt=srcs.map((_,i)=>`<div class="pc-dot${i===0?' active':''}" onclick="pcSl(${p.id},${i})"></div>`).join('');
+  const nav=srcs.length>1?`<button class="pc-nav prev" onclick="pcPv(${p.id})">&#8592;</button><button class="pc-nav next" onclick="pcNx(${p.id})">&#8594;</button>`:'';
+  return`<div class="pc" data-cat="${p.cat}"><div class="pc-imgs" id="ci${p.id}">${nav}${sl}<div class="pc-dots">${dt}</div><div class="pc-promo">-${pct(p)}%</div><div class="pc-ntag">${p.tag}</div></div><div class="pc-body"><div class="pc-cat">${p.cat==='montre'?'Montre':'Portefeuille'}</div><div class="pc-name">${p.name}</div><div class="pc-sub">${p.sub}</div><div class="pc-prow"><span class="pc-price">${p.price} DH</span><span class="pc-old">${p.old} DH</span><span class="pc-pct">-${pct(p)}%</span></div><button class="pc-btn" onclick="oWA('${p.name} — ${p.sub} — ${p.price} DH')">Commander via WhatsApp</button></div></div>`;
+}
+
+/* ═══ CARD SLIDER ═══ */
+const pst={};
+function pcSl(id,i){const c=document.getElementById('ci'+id);if(!c)return;c.querySelectorAll('.pc-sl').forEach((s,j)=>s.classList.toggle('active',j===i));c.querySelectorAll('.pc-dot').forEach((d,j)=>d.classList.toggle('active',j===i));pst[id]=i;}
+function pcNx(id){const c=document.getElementById('ci'+id);if(!c)return;pcSl(id,((pst[id]||0)+1)%c.querySelectorAll('.pc-sl').length);}
+function pcPv(id){const c=document.getElementById('ci'+id);if(!c)return;const n=c.querySelectorAll('.pc-sl').length;pcSl(id,((pst[id]||0)-1+n)%n);}
+setInterval(()=>P.forEach(p=>{if(getMediaList(p).length>1){const el=document.getElementById('ci'+p.id);if(el&&el.closest('.page.active'))pcNx(p.id);}}),3200);
+
+/* ═══ INIT GRIDS ═══ */
+function initGrids(){
+  const fg=document.getElementById('feat-grid');if(fg)fg.innerHTML=P.slice(0,4).map(rCard).join('');
+  const pg=document.getElementById('pp-grid');if(pg)pg.innerHTML=P.map(rCard).join('');
+  buildHero();buildGallery();
+}
+
+/* ═══ HERO ═══ */
+let hIdx=0;
+function buildHero(){
+  const el=document.getElementById('hsc');if(!el)return;
+  const fp=[P[0],P[1],P[5],P[6]];
+  fp.forEach((p,i)=>{const d=document.createElement('div');d.className='h-slide'+(i===0?' active':'');d.innerHTML=`<div class="h-pv">${renderMediaItem(getMediaList(p)[0],p.name)}</div><div class="h-pi"><div class="h-pn">${p.name}</div><div class="h-pp"><s>${p.old} DH</s>${p.price} DH</div></div>`;el.appendChild(d);});
+  const dw=document.createElement('div');dw.className='h-dots';dw.innerHTML=fp.map((_,i)=>`<div class="h-dot${i===0?' active':''}" onclick="hSl(${i})"></div>`).join('');el.appendChild(dw);
+  window.hSl=function(i){hIdx=i;const s=el.querySelectorAll('.h-slide');const d=el.querySelectorAll('.h-dot');s.forEach((x,j)=>x.classList.toggle('active',j===i));d.forEach((x,j)=>x.classList.toggle('active',j===i));};
+  setInterval(()=>window.hSl((hIdx+1)%fp.length),4000);
+}
+
+/* ═══ GALLERY ═══ */
+let gIdx=0;
+function gVis(){return window.innerWidth<=480?1:window.innerWidth<=768?2:3}
+function buildGallery(){
+  const t=document.getElementById('galTrack');if(!t)return;
+  const items=[
+    ...P.flatMap(p=>getMediaList(p).map((media,i)=>({name:i===0?p.name:`${p.name} ${i+1}`,media}))),
+    ...GALLERY_MEDIA.map(item=>({name:item.name,media:item.src}))
+  ];
+  t.innerHTML=items.map(item=>`<div class="gal-item">${renderMediaItem(item.media,item.name)}<div class="gal-ov">${item.name}</div></div>`).join('');
+  gMove();
+}
+function gMove(){
+  const t=document.getElementById('galTrack');if(!t)return;
+  const its=t.querySelectorAll('.gal-item');const v=gVis();
+  gIdx=Math.max(0,Math.min(gIdx,its.length-v));
+  const w=its[0]?its[0].offsetWidth+12:0;
+  t.style.transform=`translateX(-${gIdx*w}px)`;
+  const f=document.getElementById('gFill');const c=document.getElementById('gCnt');
+  if(f)f.style.width=((gIdx+v)/its.length*100)+'%';
+  if(c)c.textContent=`${gIdx+1} / ${Math.ceil(its.length/v)}`;
+}
+window.gNext=function(){const t=document.getElementById('galTrack');if(!t)return;if(gIdx<t.children.length-gVis())gIdx++;gMove();}
+window.gPrev=function(){if(gIdx>0)gIdx--;gMove();}
+window.addEventListener('resize',gMove,{passive:true});
+
+/* ═══ FILTER ═══ */
+window.fP=function(cat,btn){
+  document.querySelectorAll('.fbt').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');
+  let n=0;document.querySelectorAll('#pp-grid .pc').forEach(c=>{const ok=cat==='all'||c.dataset.cat===cat;c.style.display=ok?'':'none';if(ok)n++;});
+  const ct=document.getElementById('pp-cnt');if(ct)ct.textContent=n+' produit'+(n>1?'s':'')+' disponible'+(n>1?'s':'');
+}
+
+/* ═══ WHATSAPP ═══ */
+const WA='212691769962';
+window.oWA=function(prod){const m=encodeURIComponent(`Bonjour KAIZEN !\n\nJe souhaite commander : *${prod}*\n\nPrix avec promo ouverture confirme ? Merci !`);window.open(`https://wa.me/${WA}?text=${m}`,'_blank');}
+
+/* ═══ PAGE NAV ═══ */
+window.sP=function(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.getElementById(p==='home'?'home-page':'products-page').classList.add('active');
+  const nh=document.getElementById('nh');if(nh)nh.classList.toggle('on',p==='home');
+  const np=document.getElementById('np');if(np)np.classList.toggle('on',p==='products');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(iO,120);
+}
+
+/* NAV TO SECTION (on home page) */
+window.navTo=function(id){sP('home');setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},180);}
+
+/* ═══ THEME ═══ */
+window.toggleTheme=function(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('kzT',t);}
+const sv=localStorage.getItem('kzT');document.documentElement.dataset.theme=sv||'dark';
+
+/* ═══ MOBILE MENU ═══ */
+window.tMM=function(){const m=document.getElementById('mm'),h=document.getElementById('hbg');if(!m||!h)return;m.classList.toggle('op');h.classList.toggle('op');document.body.style.overflow=m.classList.contains('op')?'hidden':'';}
+window.cMM=function(){const m=document.getElementById('mm'),h=document.getElementById('hbg');if(m)m.classList.remove('op');if(h)h.classList.remove('op');document.body.style.overflow='';}
+
+/* ═══ POPUP ═══ */
+window.closePop=function(){document.getElementById('pop-ov').style.display='none';}
+
+/* ═══ CURSOR ═══ */
+const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
+let rx=0,ry=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;cur.style.left=cx+'px';cur.style.top=cy+'px';});
+(function a(){rx+=(cx-rx)*.11;ry+=(cy-ry)*.11;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(a);})();
+
+/* ═══ SCROLL ANIM ═══ */
+function iO(){const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}});},{threshold:.06});document.querySelectorAll('.fi,.fl,.fr').forEach(el=>{if(!el.classList.contains('v'))obs.observe(el);});}
+
+/* ═══ NAV SCROLL ═══ */
+window.addEventListener('scroll',()=>{const n=document.getElementById('nav');if(n)n.classList.toggle('scrolled',scrollY>60);},{passive:true});
+window.tMM=function(){const m=document.getElementById('mm'),h=document.getElementById('hbg');if(!m||!h)return;m.classList.toggle('op');h.classList.toggle('op');document.body.style.overflow=m.classList.contains('op')?'hidden':'';}
+
+/* ═══ COUNTDOWN ═══ */
+const endD=new Date();endD.setDate(endD.getDate()+14);endD.setHours(23,59,59);
+function tick(){
+  const d=Math.max(0,endD-new Date()),pad=n=>String(Math.floor(n)).padStart(2,'0');
+  const els={d:'cd-d',h:'cd-h',m:'cd-m',s:'cd-s'};
+  const vals=[d/86400000,(d%86400000)/3600000,(d%3600000)/60000,(d%60000)/1000];
+  Object.values(els).forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=pad(vals[i]);});
+}
+setInterval(tick,1000);tick();
+
+/* ═══ LOADER ═══ */
+window.addEventListener('load',()=>setTimeout(()=>{document.getElementById('ld').classList.add('gn');initGrids();iO();},1600));
+document.addEventListener('DOMContentLoaded',()=>{initGrids();iO();});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+</script>
+</body>
+</html>
